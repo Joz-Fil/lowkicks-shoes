@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Running Pro — LowKicks</title>
+    <style>
+    body{font-family:Arial, sans-serif;margin:20px;background:#fafafa;color:#222}
+    .wrap{max-width:900px;margin:0 auto;background:#fff;padding:18px;border-radius:8px;border:1px solid #eee}
+    img{
+        max-width:250px; 
+        width:100%;
+        float:left;
+        margin-right:18px;
+        border-radius:6px;
+    }
+    .wrap{
+        max-width:900px;
+        margin:0 auto;
+        background:#fff;
+        padding:18px;
+        border-radius:8px;
+        border:1px solid #eee;
+        overflow: hidden; 
+    }
+    h1{margin-top:0}
+    .buy{display:inline-block;margin-top:14px;background:#000;color:#fff;padding:10px 16px;text-decoration:none;border-radius:6px}
+    .meta{color:#666}
+    @media (max-width:700px){img{float:none;margin:0 0 12px}}
+</style>
+</head>
+<body>
+    <div class="wrap">
+        <a href="products.html">← Back to Products</a>
+        <h1>Running Pro</h1>
+        <img src="RUNNING PRO.jpg" alt="Running Pro" width: 300px;>
+        <p class="meta">Price: ₱3,245 • Lightweight • Cushioned midsole • Breathable mesh</p>
+        <p>Designed for daily runs and training sessions. The Running Pro features responsive cushioning that reduces fatigue and keeps you moving comfortably mile after mile.</p>
+
+        <!-- detail page: allow user to add to cart or buy immediately -->
+        <button class="buy" onclick="addToCart({id:'running-pro',name:'Running Pro',price:3245,img:'product1.jpg'})">Add to cart</button>
+        <button class="buy" onclick="addToCartAndCheckout({id:'running-pro',name:'Running Pro',price:3245,img:'product1.jpg'})">Buy Now</button>
+    </div>
+    <script src="cart.js"></script>
+</body>
+</html>

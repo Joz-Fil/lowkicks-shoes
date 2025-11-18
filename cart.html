@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cart — LowKicks</title>
+<style>
+body{font-family:Arial, sans-serif;margin:20px;color:#222;background:#fafafa}
+.header{display:flex;justify-content:space-between;align-items:center}
+.cart-item{display:flex;gap:12px;padding:10px;border:1px solid #eee;margin-bottom:10px;background:#fff;border-radius:6px}
+.cart-item img{width:100px;height:100px;object-fit:cover;border-radius:6px}
+.meta{flex:1}
+.qty-input{width:60px}
+.cart-footer{display:flex;flex-direction: column; margin-top:10px;padding:20px;background:#fff;border-radius:6px;border:1px solid #eee}
+a.btn{width: 100px;display:block;background:#000;color:#fff;padding:8px 12px;border-radius:5px;text-decoration:none}
+</style>
+</head>
+<body>
+<div class="header">
+    <h1>Your Cart</h1>
+    <div><a href="products.html">Continue shopping</a></div>
+</div>
+
+<div style="background:#222;color:#fff;padding:16px;border-radius:6px;margin:12px 0;text-align:center">
+    <strong>Cart Preview</strong> — review items before checkout
+</div>
+
+<main id="cart-container"></main>
+
+<script src="cart.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', function(){
+    const container = document.getElementById('cart-container');
+    renderCartPage(container);
+});
+</script>
+</body>
+</html>

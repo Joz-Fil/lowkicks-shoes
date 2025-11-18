@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LK - LowKicks: Everyday Kicks for the Real World</title>
+    <meta name="description" content="Discover affordable, comfortable shoes from LowKicks. Inspired by everyday hustle, perfect for running, basketball, and streetwear.">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            padding-bottom: 90px;
+            background-color: #f4f4f4;
+            color: #333;
+        }
+        header {
+            background-color: #111010;
+            color: white;
+            padding: 15px;
+            text-align: center;
+           
+        }
+        nav a {
+            color: white;
+            margin: 0 10px;
+            text-decoration: none;
+            font-weight: bold;
+        }
+        /* cart icon / badge */
+        .cart-link {
+            position: relative;
+            display: inline-block;
+            color: white;
+            text-decoration: none;
+            margin-left: 12px;
+            font-size: 1.1rem;
+        }
+        .cart-count {
+            position: absolute;
+            top: -6px;
+            right: -10px;
+            background: #e53;
+            color: #fff;
+            padding: 2px 6px;
+            border-radius: 999px;
+            font-size: 0.75rem;
+            line-height: 1;
+            min-width: 18px;
+            text-align: center;
+            box-shadow: 0 1px 0 rgba(0,0,0,0.2);
+        }
+
+        .header-container {
+            display: flex;
+            align-items: center;
+            justify-content: center; /* center header content */
+            gap: 10px;
+            max-width: 1200px; /* sensible max width */
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+
+        .header-content {
+             display: flex;
+             flex-direction: column;
+             align-items: center; /* ensure title & nav are centered */
+             flex: 1;
+             text-align: center;
+        }
+
+        header h1 {
+            margin: 0 0 10px;
+            font-size: 1.2rem;
+        }
+
+        header img {
+            width: 80px;
+            height: 80px;
+            object-fit: cover;
+            border-radius: 6px;
+        }
+
+        @media (max-width: 480px) {
+            .header-container { flex-direction: column; gap: 8px; }
+            .header-content { width: 100%; }
+        }
+
+        .hero {
+            background-image: url('https://images.unsplash.com/photo-1705637841183-e77eede5837b?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&q=80&w=1171');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            height: 70vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: white; /* Keep text readable */
+            text-align: center;
+            padding: 0 20px;
+            position: relative;
+        }
+
+        /* Optional: Add a dark overlay for better text contrast */
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.4); /* Semi-transparent black overlay */
+            z-index: 0;
+        }
+
+        .hero > * {
+            position: relative;
+            z-index: 1; /* Ensures text appears above overlay */
+        }
+        .hero h1 { font-size: 2.5em; margin: 0 0 10px; }
+        .hero p { font-size: 1.1em; max-width: 800px; }
+        .btn {
+            background-color: #fffafa;
+            color: #000000;
+            padding: 10px 18px;
+            text-decoration: none;
+            border-radius: 6px;
+            display: inline-block;
+            margin-top: 12px;
+        }
+        .featured-products {
+            padding: 30px 20px;
+            text-align: center;
+        }
+        .products-grid {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 20px;
+            max-width: 1000px;
+            margin: 20px auto 0;
+        }
+        .product {
+            background: #fff;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            width: 240px;
+            padding: 12px;
+            box-sizing: border-box;
+            text-align: left;
+        }
+        .product img { width: 100%; height: auto; border-radius: 4px; display: block; }
+        .product h3 { margin: 10px 0 6px; font-size: 1.05em; }
+        .product p { margin: 0 0 10px; color: #555; }
+        .product a.buy { background: #000; color: white; padding: 8px 12px; border-radius: 5px; text-decoration: none; display: inline-block; }
+        footer {
+            background-color: #000;
+            color: white;
+            text-align: center;
+            padding: 14px 10px;
+            position: fixed;
+            bottom: 0;
+            width: 100%;
+        }
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 1.6em; }
+            .products-grid { flex-direction: column; align-items: center; }
+            .product { width: 92%; max-width: 420px; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="header-container">
+            <div class="header-content">
+                <h1>LK - LowKicks</h1>
+                <nav>
+                    <a href="lowkicks.html">Home</a>
+                    <a href="products.html">Products</a>
+                    <a href="about.html">About Us</a>
+                    <a href="contact.html">Contact</a>
+                    <a href="privacy.html">Privacy</a>
+                    <!-- cart icon -->
+                    <a href="cart.html" class="cart-link" title="View cart" aria-label="View cart">
+                        🛒
+                        <span id="cart-count" class="cart-count" aria-hidden="true"></span>
+                    </a>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <section class="hero" role="region" aria-label="Intro">
+        <h1>LowKicks: Everyday Kicks for the Real World</h1>
+        <p>Comfortable, affordable shoes designed for your daily grind. Shop now and step up your style!</p>
+        <a class="btn" href="products.html">Shop Now</a>
+    </section>
+
+    <section class="featured-products">
+        <h2>Featured Products</h2>
+        <div class="products-grid">
+                <div class="product">
+                    <a href="product1.html" target="_blank" title="Open Running Pro in a new tab">
+                        <img src="RUNNING PRO.jpg" alt="Running Pro" data-fallback>
+                    </a>
+                    <h3><a href="product1.html" target="_blank">Running Pro</a></h3>
+                    <p>Lightweight and cushioned for your runs. Only ₱3,245.</p>
+                    <!-- keep both actions: add to cart (stays on page) and buy (adds then goes to checkout) -->
+                    <button class="buy" onclick="addToCart({id:'running-pro',name:'Running Pro',price:3245,img:'RUNNING PRO.jpg'})">Add to cart</button>
+                    <button class="buy" onclick="addToCartAndCheckout({id:'running-pro',name:'Running Pro',price:3245,img:'RUNNING PRO.jpg'})">Buy</button>
+                    <a class="buy" href="product1.html" target="_blank">View</a>
+                </div>
+
+                <div class="product">
+                    <a href="product2.html" target="_blank" title="Open Basketball Elite in a new tab">
+                        <img src="BASKETBALLELITE.jpg" alt="Basketball Elite">
+                    </a>
+                    <h3><a href="product2.html" target="_blank">Basketball Elite</a></h3>
+                    <p>Grip and support for the court. Only ₱4,345.</p>
+                    <button class="buy" onclick="addToCart({id:'basketball-elite',name:'Basketball Elite',price:4345,img:'BASKETBALLELITE.jpg'})">Add to cart</button>
+                    <button class="buy" onclick="addToCartAndCheckout({id:'basketball-elite',name:'Basketball Elite',price:3245,img:'BASKETBALLELITE.jpg'})">Buy</button>
+                    <a class="buy" href="product2.html" target="_blank">View</a>
+                </div>
+
+                <div class="product">
+                    <a href="product3.html" target="_blank" title="Open Urban Edge Sneakers in a new tab">
+                        <img src="URBANEDGE.jpg" alt="Urban Edge Sneakers">
+                    </a>
+                    <h3><a href="product3.html" target="_blank">Urban Edge Sneakers</a></h3>
+                    <p>Stylish for everyday wear. Only ₱2,695.</p>
+                    <button class="buy" onclick="addToCart({id:'urban-edge-sneakers',name:'Urban Edge Sneakers',price:2695,img:'URBANEDGE.jpg'})">Add to cart</button>
+                    <button class="buy" onclick="addToCartAndCheckout({id:'urban-edge-sneakers',name:'Urban Edge Sneakers',price:3245,img:'URBANEDGE.jpg'})">Buy</button>
+                    <a class="buy" href="product3.html" target="_blank">View</a>
+                </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2025 LowKicks. All rights reserved. | <a href="privacy.html" style="color: white;">Privacy Policy</a></p>
+        <p>Follow us: <a href="https://instagram.com/lowkicks" style="color: white;">Instagram</a> | <a href="https://twitter.com/lowkicks" style="color: white;">Twitter</a></p>
+    </footer>
+
+    <!-- ensure cart.js is loaded so the badge updates -->
+    <script src="cart.js"></script>
+</body>
+</html>

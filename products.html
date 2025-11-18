@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Products - LowKicks</title>
+    
+    <style>
+        body { font-family: Arial, sans-serif; margin:0; padding:20px; background:#f7f7f7; color:#222; }
+        .page-hero { background:#222;color:#fff;padding:32px;text-align:center;border-radius:8px;margin-bottom:18px; }
+        header { text-align:center; padding:18px 0; }
+        .grid { display:flex; gap:18px; flex-wrap:wrap; justify-content:center; }
+        .card { background:#fff; border:1px solid #ddd; padding:12px; width:260px; border-radius:6px; text-align:left; }
+        .card img { width:100%; border-radius:4px; }
+        .card h3 { margin:10px 0 6px; }
+        .card p { margin:0 0 10px; color:#555; }
+        a.btn { background:#000;color:#fff;padding:8px 12px;border-radius:5px;text-decoration:none;display:inline-block }
+        button.btn{ margin-left:8px; }
+        footer { text-align:center; margin-top:28px; color:#666; }
+
+            a {
+      display: block;
+      text-align: left;
+      color: #007BFF;
+      text-decoration: none;
+      font-size: 1.2em;
+      margin-top: 0%;
+      padding: 10px;
+        }
+        .cart-link {
+            position: relative;
+            display: inline-block;
+            color: white;
+            text-decoration: none;
+            margin-left: -1300px;
+            font-size: 1.1rem;
+        }
+        .cart-count {
+            position: absolute;
+            top: -6px;
+            right: -10px;
+            background: #e53;
+            color: #fff;
+            padding: 2px 6px;
+            border-radius: 999px;
+            font-size: 0.75rem;
+            line-height: 1;
+            min-width: 18px;
+            text-align: center;
+            box-shadow: 0 1px 0 rgba(0,0,0,0.2);
+        }
+    </style>
+
+    <script>
+    (function(){
+        const svg = "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 300'><rect fill='%23f4f4f4' width='100%' height='100%'/><text x='50%' y='50%' dominant-baseline='middle' text-anchor='middle' fill='%23999' font-family='Arial' font-size='20'>No image</text></svg>";
+        window.PLACEHOLDER_DATA_URI = 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svg);
+        function applyFallbacks(){
+            document.querySelectorAll('img[data-fallback]').forEach(img=>{
+                img.onerror = function(){ this.onerror = null; this.src = window.PLACEHOLDER_DATA_URI; this.style.objectFit = 'contain'; };
+                if(!img.getAttribute('src')) img.src = window.PLACEHOLDER_DATA_URI;
+            });
+        }
+        if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', applyFallbacks); else applyFallbacks();
+    })();
+    </script>
+</head>
+<body>
+    <div class="page-hero">
+        <h1>Shop All Products</h1>
+        <p>Browse our full selection — click a product to open details or add it to your cart.</p>
+        <nav>
+            <a href="cart.html" class="cart-link" title="View cart" aria-label="View cart">
+                        🛒
+             <span id="cart-count" class="cart-count" aria-hidden="true"></span>
+            </a>
+        </nav>
+    </div>
+    <a href="lowkicks.html">← Home</a>
+    <main class="grid" role="main">
+        <div class="card">
+            <a href="product1.html" target="_blank"><img src="RUNNING PRO.jpg" alt="Running Pro" data-fallback></a>
+            <h3><a href="product1.html" target="_blank">Running Pro</a></h3>
+            <p>₱3,245 — Lightweight cushioned running shoe.</p>
+            <a class="btn" href="product1.html" target="_blank">View</a>
+            <button class="btn" onclick="addToCart({id:'running-pro',name:'Running Pro',price:3245,img:'product1.jpg'})">Add to cart</button>
+            <button class="btn" onclick="addToCartAndCheckout({id:'running-pro',name:'Running Pro',price:3245,img:'product1.jpg'})">Buy</button>
+        </div>
+
+        <div class="card">
+            <a href="product2.html" target="_blank"><img src="BASKETBALLELITE.jpg"Basketball Elite" data-fallback></a>
+            <h3><a href="product2.html" target="_blank">Basketball Elite</a></h3>
+            <p>₱4,345 — High grip and ankle support for the court.</p>
+            <a class="btn" href="product2.html" target="_blank">View</a>
+            <button class="btn" onclick="addToCart({id:'basketball-elite',name:'Basketball Elite',price:4345,img:'lowkicks.jpg'})">Add to cart</button>
+            <button class="btn" onclick="addToCartAndCheckout({id:'basketball-elite',name:'Basketball Elite',price:4345,img:'lowkicks.jpg'})">Buy</button>
+        </div>
+
+        <div class="card">
+            <a href="product3.html" target="_blank"><img src="URBANEDGE.jpg" alt="Urban Edge Sneakers" data-fallback></a>
+            <h3><a href="product3.html" target="_blank">Urban Edge Sneakers</a></h3>
+            <p>₱2,695 — Everyday lifestyle sneakers.</p>
+            <a class="btn" href="product3.html" target="_blank">View</a>
+            <button class="btn" onclick="addToCart({id:'urban-edge',name:'Urban Edge Sneakers',price:2695,img:'product3.jpg'})">Add to cart</button>
+            <button class="btn" onclick="addToCartAndCheckout({id:'urban-edge',name:'Urban Edge Sneakers',price:2695,img:'product3.jpg'})">Buy</button>
+        </div>
+
+        <!-- New cards -->
+        <div class="card">
+            <a href="product4.html" target="_blank"><img src="TRAIL RUNNER.jpg" alt="Trail Runner" data-fallback></a>
+            <h3><a href="product4.html" target="_blank">Trail Runner</a></h3>
+            <p>₱3,795 — Rugged trail shoe.</p>
+            <a class="btn" href="product4.html" target="_blank">View</a>
+            <button class="btn" onclick="addToCart({id:'trail-runner',name:'Trail Runner',price:3795,img:'product4.jpg'})">Add to cart</button>
+            <button class="btn" onclick="addToCartAndCheckout({id:'trail-runner',name:'Trail Runner',price:3795,img:'product4.jpg'})">Buy</button>
+        </div>
+
+        <div class="card">
+            <a href="product5.html" target="_blank"><img src="CLASSICCANVAS.jpg" alt="Classic Canvas" data-fallback></a>
+            <h3><a href="product5.html" target="_blank">Classic Canvas</a></h3>
+            <p>₱2,145 — Timeless casual canvas.</p>
+            <a class="btn" href="product5.html" target="_blank">View</a>
+            <button class="btn" onclick="addToCart({id:'classic-canvas',name:'Classic Canvas',price:2145,img:'product5.jpg'})">Add to cart</button>
+            <button class="btn" onclick="addToCartAndCheckout({id:'classic-canvas',name:'Classic Canvas',price:2145,img:'product5.jpg'})">Buy</button>
+        </div>
+
+        <div class="card">
+            <a href="product6.html" target="_blank"><img src="PRO TRAINER.jpg" alt=Pro Trainer" data-fallback></a>
+            <h3><a href="product6.html" target="_blank">Pro Trainer</a></h3>
+            <p>₱4,895 — High-performance trainer.</p>
+            <a class="btn" href="product6.html" target="_blank">View</a>
+            <button class="btn" onclick="addToCart({id:'pro-trainer',name:'Pro Trainer',price:4895,img:'product6.jpg'})">Add to cart</button>
+            <button class="btn" onclick="addToCartAndCheckout({id:'pro-trainer',name:'Pro Trainer',price:4895,img:'product6.jpg'})">Buy</button>
+        </div>
+    </main>
+
+    <footer>
+        <p>&copy; 2025 LowKicks. All rights reserved.</p>
+    </footer>
+    <script src="cart.js"></script>
+</body>
+</html>
